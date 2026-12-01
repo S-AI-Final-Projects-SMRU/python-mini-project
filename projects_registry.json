@@ -923,7 +923,20 @@
       "calculator"
     ],
     "path": "expression_parser/main.py"
+  },
+  {
+    "name": "Matrix Determinant",
+    "emoji": "🔢",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Compute the determinant of a square matrix with an explicit dimension check.",
+    "keywords": [
+      "matrix",
+      "determinant",
+      "linear algebra",
+      "math",
+      "square"
+    ],
+    "path": "utilities/Matrix-Determinant/main.py"
   }
 ]
-
-

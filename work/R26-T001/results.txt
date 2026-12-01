@@ -1,0 +1,14 @@
+test_1x1 (test_main.TestDeterminantContract.test_1x1) ... ok
+test_2x2 (test_main.TestDeterminantContract.test_2x2) ... ok
+test_3x3 (test_main.TestDeterminantContract.test_3x3) ... ok
+test_empty_rejected (test_main.TestDeterminantContract.test_empty_rejected) ... ok
+test_incorrect_result_would_fail (test_main.TestDeterminantContract.test_incorrect_result_would_fail) ... ok
+test_nonsquare_rejected (test_main.TestDeterminantContract.test_nonsquare_rejected) ... ok
+test_ragged_rejected (test_main.TestDeterminantContract.test_ragged_rejected) ... ok
+test_row_swap_pivot (test_main.TestDeterminantContract.test_row_swap_pivot) ... ok
+test_singular (test_main.TestDeterminantContract.test_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
