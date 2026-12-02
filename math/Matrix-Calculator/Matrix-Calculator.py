@@ -9,7 +9,17 @@ else:
 from utils.validation import get_choice, get_int, get_float_list
 
 def add_matrices(m1: list[list[float]], m2: list[list[float]]) -> list[list[float]]:
-    """Add two matrices of the same dimensions."""
+    """Add two matrices of the same dimensions.
+
+    Boundary contract (R26-T002):
+      * Supported: m1 and m2 are rectangular lists of rows with the same shape,
+        at least 1 row and 1 column (main() asks for sizes with min_value=1).
+        This includes a 1x1 matrix, a single row or column, and zeros.
+      * Result: a new list of lists; m1 and m2 are never modified.
+      * Not supported / undefined: an empty matrix, or m1 and m2 with different
+        shapes. The result's size is taken from m1, nothing is validated, and
+        no specific exception is guaranteed.
+    """
     rows = len(m1)
     cols = len(m1[0])
     return [[m1[i][j] + m2[i][j] for j in range(cols)] for i in range(rows)]
