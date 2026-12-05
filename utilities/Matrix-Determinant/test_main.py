@@ -11,7 +11,8 @@ class TestDeterminantContract(unittest.TestCase):
         self.assertEqual(determinant([[5]]), 5)
 
     def test_3x3(self):
-        self.assertEqual(determinant([[2, 0, 1], [1, 3, 2], [1, 1, 1]]), 0 + 2*(3-2) - 0 + 1*(1-3))
+        # Non-zero determinant, checked by cofactor expansion: 2*(6-2) - 0*(2-2) + 1*(1-3) = 6
+        self.assertEqual(determinant([[2, 0, 1], [1, 3, 2], [1, 1, 2]]), 6)
 
     def test_singular(self):
         self.assertEqual(determinant([[1, 2], [2, 4]]), 0)
