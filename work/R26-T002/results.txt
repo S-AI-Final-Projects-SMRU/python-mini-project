@@ -1,0 +1,35 @@
+python: 3.14.7
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- inputs / expected / actual ---
+[PASS] rectangular 2x3: add_matrices([[1, 2, 3], [4, 5, 6]], [[10, 20, 30], [40, 50, 60]]) expected=[[11, 22, 33], [44, 55, 66]] actual=[[11, 22, 33], [44, 55, 66]]
+[PASS] 1x1 boundary: add_matrices([[5]], [[7]]) expected=[[12]] actual=[[12]]
+[PASS] zero-containing: add_matrices([[0, 1], [2, 0]], [[0, 0], [0, 0]]) expected=[[0, 1], [2, 0]] actual=[[0, 1], [2, 0]]
+[PASS] empty matrix (unsupported): expected an exception, actual=IndexError
+
+pytest: 9.2.0
+command: -m pytest tests/test_matrix_calculator_add.py -v --tb=short -p no:cacheprovider
+tests run: 12   exit code: 0
+--- test output ---
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+rootdir: /Users/rohithdyarangula/python-mini-project/python-mini-project
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_matrix_calculator_add.py::TestAddMatricesValidInterior::test_floats_exact_in_binary PASSED [  8%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidInterior::test_small_rectangular_2x3 PASSED [ 16%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidInterior::test_small_rectangular_3x2 PASSED [ 25%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidBoundary::test_all_zero_matrices PASSED [ 33%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidBoundary::test_one_by_one PASSED [ 41%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidBoundary::test_opposites_cancel_to_zero PASSED [ 50%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidBoundary::test_single_column PASSED [ 58%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidBoundary::test_single_row PASSED [ 66%]
+tests/test_matrix_calculator_add.py::TestAddMatricesValidBoundary::test_zero_containing_matrix PASSED [ 75%]
+tests/test_matrix_calculator_add.py::TestAddMatricesOutsideBoundary::test_empty_matrix_is_not_supported PASSED [ 83%]
+tests/test_matrix_calculator_add.py::TestAddMatricesPurity::test_inputs_not_mutated_and_result_is_new PASSED [ 91%]
+tests/test_matrix_calculator_add.py::TestAddMatricesPurity::test_no_prompt_when_adding_or_importing PASSED [100%]
+
+============================== 12 passed in 0.03s ==============================
+
+RESULT: PASS

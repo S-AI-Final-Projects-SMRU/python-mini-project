@@ -1,0 +1,85 @@
+python: Python 3.12.3
+platform: Linux 6.18.44-fc-v1157
+--- inputs / expected / actual (CLI) ---
+input=[1000 5 2] expected=100.00 actual=100.00
+input=[1000 5 0] expected=0.00 actual=0.00
+input=[2500 4.5 3] expected=337.500 actual=337.500
+input=[12345.67 3.25 4] expected=1604.937100 actual=1604.937100
+input=[-1000 5 2] expected=rejected (exit 1) actual=❌ Error: principal must not be negative (exit 1)
+--- command ---
+python3 -m unittest discover -s utilities/Simple-Interest-Calculator -p "test_*.py" -v
+--- unittest ---
+test_float_input_has_no_binary_artifacts (test_main.TestAgainstIndependentReferences.test_float_input_has_no_binary_artifacts) ... ok
+test_hand_calculated_table (test_main.TestAgainstIndependentReferences.test_hand_calculated_table) ... ok
+test_input_types_agree (test_main.TestAgainstIndependentReferences.test_input_types_agree) ... ok
+test_matches_fraction_method (test_main.TestAgainstIndependentReferences.test_matches_fraction_method) ... ok
+test_matches_year_by_year_method (test_main.TestAgainstIndependentReferences.test_matches_year_by_year_method) ... ok
+test_1000_at_5_percent_for_2_years_is_100 (test_main.TestContract.test_1000_at_5_percent_for_2_years_is_100) ... ok
+test_incorrect_result_would_fail (test_main.TestContract.test_incorrect_result_would_fail) ... ok
+test_negative_principal_rejected (test_main.TestContract.test_negative_principal_rejected) ... ok
+test_result_is_decimal (test_main.TestContract.test_result_is_decimal) ... ok
+test_zero_years_is_zero (test_main.TestContract.test_zero_years_is_zero) ... ok
+test_cli_arguments (test_main.TestImportAndCli.test_cli_arguments) ... ok
+test_cli_negative_principal_exits_1 (test_main.TestImportAndCli.test_cli_negative_principal_exits_1) ... ok
+test_cli_prompts (test_main.TestImportAndCli.test_cli_prompts) ... ok
+test_cli_wrong_argument_count (test_main.TestImportAndCli.test_cli_wrong_argument_count) ... ok
+test_import_has_no_side_effects (test_main.TestImportAndCli.test_import_has_no_side_effects) ... ok
+test_non_finite_rejected (test_main.TestInvalidInput.test_non_finite_rejected) ... ok
+test_non_numeric_rejected (test_main.TestInvalidInput.test_non_numeric_rejected) ... ok
+test_small_negative_principal_rejected (test_main.TestInvalidInput.test_small_negative_principal_rejected) ... ok
+test_zero_principal_allowed (test_main.TestInvalidInput.test_zero_principal_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.002s
+
+OK
+--- rerun on my machine: Python 3.14.7 ---
+test_float_input_has_no_binary_artifacts (test_main.TestAgainstIndependentReferences.test_float_input_has_no_binary_artifacts) ... ok
+test_hand_calculated_table (test_main.TestAgainstIndependentReferences.test_hand_calculated_table) ... ok
+test_input_types_agree (test_main.TestAgainstIndependentReferences.test_input_types_agree) ... ok
+test_matches_fraction_method (test_main.TestAgainstIndependentReferences.test_matches_fraction_method) ... ok
+test_matches_year_by_year_method (test_main.TestAgainstIndependentReferences.test_matches_year_by_year_method) ... ok
+test_1000_at_5_percent_for_2_years_is_100 (test_main.TestContract.test_1000_at_5_percent_for_2_years_is_100) ... ok
+test_incorrect_result_would_fail (test_main.TestContract.test_incorrect_result_would_fail) ... ok
+test_negative_principal_rejected (test_main.TestContract.test_negative_principal_rejected) ... ok
+test_result_is_decimal (test_main.TestContract.test_result_is_decimal) ... ok
+test_zero_years_is_zero (test_main.TestContract.test_zero_years_is_zero) ... ok
+test_cli_arguments (test_main.TestImportAndCli.test_cli_arguments) ... ok
+test_cli_negative_principal_exits_1 (test_main.TestImportAndCli.test_cli_negative_principal_exits_1) ... ok
+test_cli_prompts (test_main.TestImportAndCli.test_cli_prompts) ... ok
+test_cli_wrong_argument_count (test_main.TestImportAndCli.test_cli_wrong_argument_count) ... ok
+test_import_has_no_side_effects (test_main.TestImportAndCli.test_import_has_no_side_effects) ... ok
+test_non_finite_rejected (test_main.TestInvalidInput.test_non_finite_rejected) ... ok
+test_non_numeric_rejected (test_main.TestInvalidInput.test_non_numeric_rejected) ... ok
+test_small_negative_principal_rejected (test_main.TestInvalidInput.test_small_negative_principal_rejected) ... ok
+test_zero_principal_allowed (test_main.TestInvalidInput.test_zero_principal_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.002s
+
+OK
+--- rerun on my machine: Python 3.14.7 ---
+test_float_input_has_no_binary_artifacts (test_main.TestAgainstIndependentReferences.test_float_input_has_no_binary_artifacts) ... ok
+test_hand_calculated_table (test_main.TestAgainstIndependentReferences.test_hand_calculated_table) ... ok
+test_input_types_agree (test_main.TestAgainstIndependentReferences.test_input_types_agree) ... ok
+test_matches_fraction_method (test_main.TestAgainstIndependentReferences.test_matches_fraction_method) ... ok
+test_matches_year_by_year_method (test_main.TestAgainstIndependentReferences.test_matches_year_by_year_method) ... ok
+test_1000_at_5_percent_for_2_years_is_100 (test_main.TestContract.test_1000_at_5_percent_for_2_years_is_100) ... ok
+test_incorrect_result_would_fail (test_main.TestContract.test_incorrect_result_would_fail) ... ok
+test_negative_principal_rejected (test_main.TestContract.test_negative_principal_rejected) ... ok
+test_result_is_decimal (test_main.TestContract.test_result_is_decimal) ... ok
+test_zero_years_is_zero (test_main.TestContract.test_zero_years_is_zero) ... ok
+test_cli_arguments (test_main.TestImportAndCli.test_cli_arguments) ... ok
+test_cli_negative_principal_exits_1 (test_main.TestImportAndCli.test_cli_negative_principal_exits_1) ... ok
+test_cli_prompts (test_main.TestImportAndCli.test_cli_prompts) ... ok
+test_cli_wrong_argument_count (test_main.TestImportAndCli.test_cli_wrong_argument_count) ... ok
+test_import_has_no_side_effects (test_main.TestImportAndCli.test_import_has_no_side_effects) ... ok
+test_non_finite_rejected (test_main.TestInvalidInput.test_non_finite_rejected) ... ok
+test_non_numeric_rejected (test_main.TestInvalidInput.test_non_numeric_rejected) ... ok
+test_small_negative_principal_rejected (test_main.TestInvalidInput.test_small_negative_principal_rejected) ... ok
+test_zero_principal_allowed (test_main.TestInvalidInput.test_zero_principal_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.002s
+
+OK

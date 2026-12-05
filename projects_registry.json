@@ -925,6 +925,36 @@
     "path": "expression_parser/main.py"
   },
   {
+    "name": "Password Strength Meter",
+    "emoji": "🔐",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Educational password checklist: length, mixed case, digit and symbol, each reported separately.",
+    "keywords": [
+      "password",
+      "security",
+      "checklist",
+      "validation",
+      "educational"
+    ],
+    "path": "utilities/Password-Strength-Meter/main.py"
+  },
+  {
+    "name": "Simple Interest Calculator",
+    "emoji": "💰",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Calculate simple interest (principal x rate x years / 100) exactly with Decimal.",
+    "keywords": [
+      "interest",
+      "finance",
+      "decimal",
+      "calculator",
+      "money"
+    ],
+    "path": "utilities/Simple-Interest-Calculator/main.py"
+  },
+  {
     "name": "Matrix Determinant",
     "emoji": "🔢",
     "category": "utilities",

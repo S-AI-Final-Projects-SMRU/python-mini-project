@@ -1,0 +1,52 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- input / expected / actual ---
+result | input                   | expected (len,case,digit,sym,count) | actual
+PASS   | ''                      | (False, False, False, False, 0)     | (False, False, False, False, 0)
+PASS   | 'abc'                   | (False, False, False, False, 0)     | (False, False, False, False, 0)
+PASS   | 'Abc'                   | (False, True, False, False, 1)      | (False, True, False, False, 1)
+PASS   | 'abc123'                | (False, False, True, False, 1)      | (False, False, True, False, 1)
+PASS   | 'Abc123!'               | (False, True, True, True, 3)        | (False, True, True, True, 3)
+PASS   | 'Abcdefghi1!'           | (False, True, True, True, 3)        | (False, True, True, True, 3)
+PASS   | 'Abcdefghij1!'          | (True, True, True, True, 4)         | (True, True, True, True, 4)
+PASS   | 'abcdefghijkl'          | (True, False, False, False, 1)      | (True, False, False, False, 1)
+PASS   | 'correct horse battery' | (True, False, False, False, 1)      | (True, False, False, False, 1)
+
+--- invariants (see README) ---
+PASS   | I1 count == number of True checks, within 0..4
+PASS   | I2 empty string satisfies 0 checks
+PASS   | I3 appending never decreases the count
+PASS   | I4 order does not matter
+PASS   | I5 length check is exactly len >= 12
+
+--- command ---
+python3 -m unittest discover -s utilities/Password-Strength-Meter -p test_*.py -v
+--- unittest output ---
+test_disclaimer_states_not_a_calibrated_estimate (test_main.TestContract.test_disclaimer_states_not_a_calibrated_estimate) ... ok
+test_each_condition_reported_separately_in_fixed_order (test_main.TestContract.test_each_condition_reported_separately_in_fixed_order) ... ok
+test_empty_string_has_zero_satisfied_checks (test_main.TestContract.test_empty_string_has_zero_satisfied_checks) ... ok
+test_incorrect_result_would_fail (test_main.TestContract.test_incorrect_result_would_fail) ... ok
+test_non_string_rejected (test_main.TestContract.test_non_string_rejected) ... ok
+test_short_input_fails_length (test_main.TestContract.test_short_input_fails_length) ... ok
+test_cli_empty_input_zero_checks (test_main.TestImportAndCli.test_cli_empty_input_zero_checks) ... ok
+test_cli_never_prints_the_password (test_main.TestImportAndCli.test_cli_never_prints_the_password) ... ok
+test_cli_reports_each_check_and_disclaimer (test_main.TestImportAndCli.test_cli_reports_each_check_and_disclaimer) ... ok
+test_import_has_no_side_effects (test_main.TestImportAndCli.test_import_has_no_side_effects) ... ok
+test_i1_count_equals_true_checks_and_is_bounded (test_main.TestInvariants.test_i1_count_equals_true_checks_and_is_bounded) ... ok
+test_i2_empty_string_scores_zero (test_main.TestInvariants.test_i2_empty_string_scores_zero) ... ok
+test_i3_appending_never_loses_a_check (test_main.TestInvariants.test_i3_appending_never_loses_a_check) ... ok
+test_i3_appending_to_longer_random_strings (test_main.TestInvariants.test_i3_appending_to_longer_random_strings) ... ok
+test_i4_order_does_not_matter (test_main.TestInvariants.test_i4_order_does_not_matter) ... ok
+test_i5_length_check_is_exactly_len_at_least_12 (test_main.TestInvariants.test_i5_length_check_is_exactly_len_at_least_12) ... ok
+test_case_needs_both_letters (test_main.TestSmallValidInputs.test_case_needs_both_letters) ... ok
+test_digit_and_symbol_examples (test_main.TestSmallValidInputs.test_digit_and_symbol_examples) ... ok
+test_hand_calculated_table (test_main.TestSmallValidInputs.test_hand_calculated_table) ... ok
+test_table_has_at_least_five_inputs (test_main.TestSmallValidInputs.test_table_has_at_least_five_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.011s
+
+OK
+
+RESULT: PASS
