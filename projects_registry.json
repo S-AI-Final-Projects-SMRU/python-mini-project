@@ -925,6 +925,21 @@
     "path": "expression_parser/main.py"
   },
   {
+    "name": "Password Strength Meter",
+    "emoji": "🔐",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Educational password checklist: length, mixed case, digit and symbol, each reported separately.",
+    "keywords": [
+      "password",
+      "security",
+      "checklist",
+      "validation",
+      "educational"
+    ],
+    "path": "utilities/Password-Strength-Meter/main.py"
+  },
+  {
     "name": "Simple Interest Calculator",
     "emoji": "💰",
     "category": "utilities",
