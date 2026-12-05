@@ -938,5 +938,20 @@
       "educational"
     ],
     "path": "utilities/Password-Strength-Meter/main.py"
+  },
+  {
+    "name": "Simple Interest Calculator",
+    "emoji": "💰",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Calculate simple interest (principal x rate x years / 100) exactly with Decimal.",
+    "keywords": [
+      "interest",
+      "finance",
+      "decimal",
+      "calculator",
+      "money"
+    ],
+    "path": "utilities/Simple-Interest-Calculator/main.py"
   }
 ]
