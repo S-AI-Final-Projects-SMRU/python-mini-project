@@ -953,5 +953,20 @@
       "money"
     ],
     "path": "utilities/Simple-Interest-Calculator/main.py"
+  },
+  {
+    "name": "Matrix Determinant",
+    "emoji": "🔢",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Compute the determinant of a square matrix with an explicit dimension check.",
+    "keywords": [
+      "matrix",
+      "determinant",
+      "linear algebra",
+      "math",
+      "square"
+    ],
+    "path": "utilities/Matrix-Determinant/main.py"
   }
 ]

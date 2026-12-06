@@ -1,0 +1,33 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- input / expected / actual ---
+result | case                               | input                      | expected   | actual
+PASS   | contract: 2x2                      | [[1, 2], [3, 4]]           | -2         | -2
+PASS   | contract: 1x1                      | [[5]]                      | 5          | 5
+PASS   | contract: nonsquare 2x3            | [[1, 2, 3], [4, 5, 6]]     | ValueError | ValueError
+PASS   | extra: 3x3, non-zero determinant   | [[2, 0, 1], [1, 3, 2], [1, 1, 2]] | 6          | 6
+PASS   | extra: singular 2x2                | [[1, 2], [2, 4]]           | 0          | 0
+PASS   | extra: needs a row swap            | [[0, 1], [1, 0]]           | -1         | -1
+PASS   | extra: ragged rows                 | [[1, 2], [3]]              | ValueError | ValueError
+PASS   | extra: empty matrix                | []                         | ValueError | ValueError
+
+--- command ---
+python3 -m unittest discover -s utilities/Matrix-Determinant -p test_*.py -v
+--- unittest output ---
+test_1x1 (test_main.TestDeterminantContract.test_1x1) ... ok
+test_2x2 (test_main.TestDeterminantContract.test_2x2) ... ok
+test_3x3 (test_main.TestDeterminantContract.test_3x3) ... ok
+test_empty_rejected (test_main.TestDeterminantContract.test_empty_rejected) ... ok
+test_incorrect_result_would_fail (test_main.TestDeterminantContract.test_incorrect_result_would_fail) ... ok
+test_nonsquare_rejected (test_main.TestDeterminantContract.test_nonsquare_rejected) ... ok
+test_ragged_rejected (test_main.TestDeterminantContract.test_ragged_rejected) ... ok
+test_row_swap_pivot (test_main.TestDeterminantContract.test_row_swap_pivot) ... ok
+test_singular (test_main.TestDeterminantContract.test_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+
+RESULT: PASS
