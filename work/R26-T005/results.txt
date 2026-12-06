@@ -1,0 +1,67 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- source lines checked (utilities/Fake-News-Headline-Generator/Fake-News-Headline-Generator.py) ---
+[PASS] line 201: def main():
+[PASS] line 206: mode = input("SELECT MODE: ").strip().lower()
+[PASS] line 208: if mode not in modes:
+[PASS] line 209: mode = "general"
+[PASS] line 211: custom_subject = input("ENTER CUSTOM SUBJECT (OPTIONAL): ").strip()
+[PASS] line 212: custom_target = input("ENTER CUSTOM TARGET (OPTIONAL): ").strip()
+[PASS] line 215: subjects = current_mode["subjects"][:]
+[PASS] line 217: subjects.append(custom_subject)
+[PASS] line 220: subject = random.choice(subjects)
+[PASS] line 222: action = random.choice(list(current_mode["actions"].keys()))
+[PASS] line 226: targets = action_data["items"][:]
+[PASS] line 229: targets.append(custom_target)
+[PASS] line 231: target = random.choice(targets)
+[PASS] line 233: headline = random.choice(templates).format(
+[PASS] line 239: while headline == last_headline:
+[PASS] line 250: user_input = input(
+[PASS] line 254: if user_input == "no":
+[PASS] line 257: if user_input not in ["yes", "no"]:
+[PASS] line 258: print("INVALID INPUT. GENERATING ANOTHER HEADLINE...")
+[PASS] line 260: print("\nTHANKS FOR USING THE FAKE NEWS GENERATOR. HAVE A FUN DAY!")
+
+--- fixtures: input / expected / actual ---
+[PASS] smallest valid input
+  typed answers : ['general', '', '', 'no']
+  random picks  : ['Shahrukh Khan', 'launches', 'a giant samosa', 'BREAKING NEWS: {subject} {action} {target}!']
+  expected stdout: 'AVAILABLE MODES: GENERAL | SPORTS | POLITICAL | CHAOTIC\n\nBREAKING NEWS: Shahrukh Khan launches a giant samosa!\n\nTHANKS FOR USING THE FAKE NEWS GENERATOR. HAVE A FUN DAY!\n'
+  actual stdout  : 'AVAILABLE MODES: GENERAL | SPORTS | POLITICAL | CHAOTIC\n\nBREAKING NEWS: Shahrukh Khan launches a giant samosa!\n\nTHANKS FOR USING THE FAKE NEWS GENERATOR. HAVE A FUN DAY!\n'
+[PASS] ordinary input
+  typed answers : ['  Sports ', 'Test Hero', 'a tiny trophy', 'yes', 'maybe', 'no']
+  random picks  : ['Test Hero', 'orders', 'a tiny trophy', 'SHOCKING: {subject} suddenly {action} {target}!', 'Test Hero', 'orders', 'a tiny trophy', 'SHOCKING: {subject} suddenly {action} {target}!', 'EXCLUSIVE: {subject} reportedly {action} {target}!', 'Rohit Sharma', 'celebrates', 'during IPL Match', 'VIRAL: {subject} spotted {action} {target}!']
+  expected stdout: 'AVAILABLE MODES: GENERAL | SPORTS | POLITICAL | CHAOTIC\n\nSHOCKING: Test Hero suddenly orders a tiny trophy!\n\nEXCLUSIVE: Test Hero reportedly orders a tiny trophy!\nINVALID INPUT. GENERATING ANOTHER HEADLINE...\n\nVIRAL: Rohit Sharma spotted celebrates during IPL Match!\n\nTHANKS FOR USING THE FAKE NEWS GENERATOR. HAVE A FUN DAY!\n'
+  actual stdout  : 'AVAILABLE MODES: GENERAL | SPORTS | POLITICAL | CHAOTIC\n\nSHOCKING: Test Hero suddenly orders a tiny trophy!\n\nEXCLUSIVE: Test Hero reportedly orders a tiny trophy!\nINVALID INPUT. GENERATING ANOTHER HEADLINE...\n\nVIRAL: Rohit Sharma spotted celebrates during IPL Match!\n\nTHANKS FOR USING THE FAKE NEWS GENERATOR. HAVE A FUN DAY!\n'
+
+--- isolation ---
+[PASS] smallest run after an ordinary run equals the first smallest run
+[PASS] custom subject not left in module data
+
+pytest: 9.2.0
+command: -m pytest tests/test_fake_news_headline_generator_main.py -v --tb=short -p no:cacheprovider
+tests run: 11   exit code: 0
+--- test output ---
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+rootdir: /Users/rohithdyarangula/python-mini-project/python-mini-project
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_fake_news_headline_generator_main.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line 
+tests/test_fake_news_headline_generator_main.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line PASSED [  9%]
+tests/test_fake_news_headline_generator_main.py::TestSmallestValidInput::test_exact_output_prompts_and_pools PASSED [ 18%]
+tests/test_fake_news_headline_generator_main.py::TestSmallestValidInput::test_unknown_mode_falls_back_to_general PASSED [ 27%]
+tests/test_fake_news_headline_generator_main.py::TestSmallestValidInput::test_wrong_expected_value_would_fail PASSED [ 36%]
+tests/test_fake_news_headline_generator_main.py::TestOrdinaryInput::test_exact_output_prompts_and_pools PASSED [ 45%]
+tests/test_fake_news_headline_generator_main.py::TestOrdinaryInput::test_repeated_headline_is_regenerated PASSED [ 54%]
+tests/test_fake_news_headline_generator_main.py::TestRepeatabilityAndInputIsolation::test_custom_words_are_not_added_to_module_data PASSED [ 63%]
+tests/test_fake_news_headline_generator_main.py::TestRepeatabilityAndInputIsolation::test_earlier_runs_cannot_change_a_later_result PASSED [ 72%]
+tests/test_fake_news_headline_generator_main.py::TestRepeatabilityAndInputIsolation::test_import_has_no_side_effects PASSED [ 81%]
+tests/test_fake_news_headline_generator_main.py::TestRepeatabilityAndInputIsolation::test_same_fixture_twice_in_fresh_state_is_identical PASSED [ 90%]
+tests/test_fake_news_headline_generator_main.py::TestRepeatabilityAndInputIsolation::test_subject_and_target_pools_are_copies PASSED [100%]
+
+==================== 11 passed, 20 subtests passed in 0.03s ====================
+
+RESULT: PASS
