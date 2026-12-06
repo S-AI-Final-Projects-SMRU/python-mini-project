@@ -1,0 +1,77 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- source lines checked: games/Flipping-Toss/Flipping-Toss.py (after refactor) ---
+[PASS] line 4: def prediction_accuracy(correct, total):
+[PASS] line 9: return (correct / total) * 100
+[PASS] line 12: def main():
+[PASS] line 13: global accuracy, choice, correct_predictions, heads_count, num, prediction, result, tails_count, total_tosses
+[PASS] line 23: choice = input("Toss a coin? (y/n): ").lower().strip()
+[PASS] line 26: num = random.randint(1, 2)
+[PASS] line 30: prediction = input("Predict the result (H/T): ").lower().strip()
+[PASS] line 32: if prediction in ["h", "t"]:
+[PASS] line 37: time.sleep(2)
+[PASS] line 41: if num == 1:
+[PASS] line 51: if prediction == result:
+[PASS] line 57: elif choice == "n":
+[PASS] line 68: if total_tosses > 0:
+[PASS] line 69: accuracy = prediction_accuracy(correct_predictions, total_tosses)
+
+--- source lines checked: main:games/Flipping-Toss/Flipping-Toss.py (before refactor) ---
+[PASS] line 4: def main():
+[PASS] line 5: global accuracy, choice, correct_predictions, heads_count, num, prediction, result, tails_count, total_tosses
+[PASS] line 15: choice = input("Toss a coin? (y/n): ").lower().strip()
+[PASS] line 18: num = random.randint(1, 2)
+[PASS] line 22: prediction = input("Predict the result (H/T): ").lower().strip()
+[PASS] line 24: if prediction in ["h", "t"]:
+[PASS] line 29: time.sleep(2)
+[PASS] line 33: if num == 1:
+[PASS] line 43: if prediction == result:
+[PASS] line 49: elif choice == "n":
+[PASS] line 60: if total_tosses > 0:
+[PASS] line 61: accuracy = (correct_predictions / total_tosses) * 100
+
+--- fixtures: input / expected / actual ---
+[PASS] smallest valid input (after refactor)
+  typed answers : ['n']
+  randint values: []
+  expected stdout: '🪙 Coin Flip Game! 🪙\n\n👋 Thanks for playing! See you next time!\n\n📊 GAME SUMMARY 📊\n🪙 Total Tosses: 0\n👑 Heads Count: 0\n🦅 Tails Count: 0\n🎯 Correct Predictions: 0\n\n✨ Thanks for playing!\n'
+  actual stdout  : '🪙 Coin Flip Game! 🪙\n\n👋 Thanks for playing! See you next time!\n\n📊 GAME SUMMARY 📊\n🪙 Total Tosses: 0\n👑 Heads Count: 0\n🦅 Tails Count: 0\n🎯 Correct Predictions: 0\n\n✨ Thanks for playing!\n'
+[PASS] smallest valid input: before-refactor result equals after-refactor result (output, prompts, sleeps, globals)
+[PASS] ordinary input (after refactor)
+  typed answers : ['maybe', ' Y ', 'x', ' H ', 'y', 'h', 'Y', ' T', 'N ']
+  randint values: [1, 2, 2]
+  expected stdout: "🪙 Coin Flip Game! 🪙\n\n❌ Invalid input!! Please enter 'y' or 'n'.\n\n❌ Invalid prediction!! Please enter 'H' or 'T'.\n\n🪙 Flipping...\n👑 Heads!!\n🎉 Correct Prediction!\n\n🪙 Flipping...\n🦅 Tails!!\n❌ Wrong Prediction!\n\n🪙 Flipping...\n🦅 Tails!!\n🎉 Correct Prediction!\n\n👋 Thanks for playing! See you next time!\n\n📊 GAME SUMMARY 📊\n🪙 Total Tosses: 3\n👑 Heads Count: 1\n🦅 Tails Count: 2\n🎯 Correct Predictions: 2\n📈 Prediction Accuracy: 66.67%\n\n✨ Thanks for playing!\n"
+  actual stdout  : "🪙 Coin Flip Game! 🪙\n\n❌ Invalid input!! Please enter 'y' or 'n'.\n\n❌ Invalid prediction!! Please enter 'H' or 'T'.\n\n🪙 Flipping...\n👑 Heads!!\n🎉 Correct Prediction!\n\n🪙 Flipping...\n🦅 Tails!!\n❌ Wrong Prediction!\n\n🪙 Flipping...\n🦅 Tails!!\n🎉 Correct Prediction!\n\n👋 Thanks for playing! See you next time!\n\n📊 GAME SUMMARY 📊\n🪙 Total Tosses: 3\n👑 Heads Count: 1\n🦅 Tails Count: 2\n🎯 Correct Predictions: 2\n📈 Prediction Accuracy: 66.67%\n\n✨ Thanks for playing!\n"
+[PASS] ordinary input: before-refactor result equals after-refactor result (output, prompts, sleeps, globals)
+
+pytest: 9.2.0
+command: -m pytest tests/test_flipping_toss_main.py -v --tb=short -p no:cacheprovider
+tests run: 12   exit code: 0
+--- test output ---
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+rootdir: /Users/rohithdyarangula/python-mini-project/python-mini-project
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_flipping_toss_main.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line 
+tests/test_flipping_toss_main.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line PASSED [  8%]
+tests/test_flipping_toss_main.py::TestMainFixtures::test_accuracy_line_only_after_a_toss PASSED [ 16%]
+tests/test_flipping_toss_main.py::TestMainFixtures::test_import_has_no_side_effects PASSED [ 25%]
+tests/test_flipping_toss_main.py::TestMainFixtures::test_ordinary_input 
+tests/test_flipping_toss_main.py::TestMainFixtures::test_ordinary_input PASSED [ 33%]
+tests/test_flipping_toss_main.py::TestMainFixtures::test_smallest_valid_input 
+tests/test_flipping_toss_main.py::TestMainFixtures::test_smallest_valid_input PASSED [ 41%]
+tests/test_flipping_toss_main.py::TestMainFixtures::test_wrong_expected_value_would_fail PASSED [ 50%]
+tests/test_flipping_toss_main.py::TestRepeatability::test_earlier_run_cannot_change_a_later_result PASSED [ 58%]
+tests/test_flipping_toss_main.py::TestRepeatability::test_same_fixture_twice_in_fresh_state_is_identical PASSED [ 66%]
+tests/test_flipping_toss_main.py::TestPredictionAccuracy::test_hand_calculated_values 
+tests/test_flipping_toss_main.py::TestPredictionAccuracy::test_hand_calculated_values PASSED [ 75%]
+tests/test_flipping_toss_main.py::TestPredictionAccuracy::test_main_does_not_call_the_helper_without_tosses PASSED [ 83%]
+tests/test_flipping_toss_main.py::TestPredictionAccuracy::test_main_uses_the_helper_for_the_accuracy_line PASSED [ 91%]
+tests/test_flipping_toss_main.py::TestPredictionAccuracy::test_zero_total_raises_like_the_original_expression PASSED [100%]
+
+==================== 12 passed, 37 subtests passed in 0.03s ====================
+
+RESULT: PASS

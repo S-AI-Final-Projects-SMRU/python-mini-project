@@ -1,6 +1,14 @@
 import random
 import time
 
+def prediction_accuracy(correct, total):
+    """Return the share of correct predictions as a percentage (0 to 100).
+
+    `total` must be greater than 0; main() only calls this after at least one toss.
+    """
+    return (correct / total) * 100
+
+
 def main():
     global accuracy, choice, correct_predictions, heads_count, num, prediction, result, tails_count, total_tosses
     print("🪙 Coin Flip Game! 🪙\n")
@@ -58,7 +66,7 @@ def main():
 
             # Prediction Accuracy
             if total_tosses > 0:
-                accuracy = (correct_predictions / total_tosses) * 100
+                accuracy = prediction_accuracy(correct_predictions, total_tosses)
                 print(f"📈 Prediction Accuracy: {accuracy:.2f}%")
 
             print("\n✨ Thanks for playing!")
