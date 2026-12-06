@@ -1,0 +1,99 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- source lines checked: math/Merge-Sort/Merge-Sort.py (after, with the new docstring) ---
+[PASS] line 21: def merge_sort(arr: list[int], reverse: bool = False) -> list[int]:
+[PASS] line 68: if len(arr) <= 1:
+[PASS] line 69: return arr.copy()
+[PASS] line 72: mid = len(arr) // 2
+[PASS] line 73: left = merge_sort(arr[:mid], reverse)
+[PASS] line 74: right = merge_sort(arr[mid:], reverse)
+[PASS] line 77: return merge(left, right, reverse)
+[PASS] line 80: def merge(left: list[int], right: list[int], reverse: bool = False) -> list[int]:
+[PASS] line 96: if not reverse and left[i] <= right[j]:
+[PASS] line 99: elif reverse and left[i] >= right[j]:
+[PASS] line 107: result.extend(left[i:])
+[PASS] line 108: result.extend(right[j:])
+
+--- source lines checked: main:math/Merge-Sort/Merge-Sort.py (before) ---
+[PASS] line 21: def merge_sort(arr: list[int], reverse: bool = False) -> list[int]:
+[PASS] line 32: if len(arr) <= 1:
+[PASS] line 33: return arr.copy()
+[PASS] line 36: mid = len(arr) // 2
+[PASS] line 37: left = merge_sort(arr[:mid], reverse)
+[PASS] line 38: right = merge_sort(arr[mid:], reverse)
+[PASS] line 41: return merge(left, right, reverse)
+[PASS] line 44: def merge(left: list[int], right: list[int], reverse: bool = False) -> list[int]:
+[PASS] line 60: if not reverse and left[i] <= right[j]:
+[PASS] line 63: elif reverse and left[i] >= right[j]:
+[PASS] line 71: result.extend(left[i:])
+[PASS] line 72: result.extend(right[j:])
+
+[PASS] apart from the merge_sort docstring, the code is identical to main (compared as syntax trees)
+
+--- fixtures: input / reverse / expected / actual ---
+[PASS] merge_sort([3, 1, 2], reverse=False) expected=[1, 2, 3] actual=[1, 2, 3]
+[PASS] merge_sort([2, 2, 1], reverse=False) expected=[1, 2, 2] actual=[1, 2, 2]
+[PASS] merge_sort([1, 2, 3], reverse=False) expected=[1, 2, 3] actual=[1, 2, 3]
+[PASS] merge_sort([3, 2, 1], reverse=False) expected=[1, 2, 3] actual=[1, 2, 3]
+[PASS] merge_sort([], reverse=False) expected=[] actual=[]
+[PASS] merge_sort([42], reverse=False) expected=[42] actual=[42]
+[PASS] merge_sort([3, 1, 2], reverse=True) expected=[3, 2, 1] actual=[3, 2, 1]
+[PASS] merge_sort([2, 2, 1], reverse=True) expected=[2, 2, 1] actual=[2, 2, 1]
+[PASS] merge_sort([1, 2, 3], reverse=True) expected=[3, 2, 1] actual=[3, 2, 1]
+
+--- intermediate states: hand calculation vs traced execution ---
+[PASS] merge_sort([3, 1, 2], reverse=False)
+  recursive calls: expected=[[3, 1, 2], [3], [1, 2], [1], [2]] actual=[[3, 1, 2], [3], [1, 2], [1], [2]]
+  merges (left, right, result): expected=[([1], [2], [1, 2]), ([3], [1, 2], [1, 2, 3])] actual=[([1], [2], [1, 2]), ([3], [1, 2], [1, 2, 3])]
+[PASS] merge_sort([2, 2, 1], reverse=False)
+  recursive calls: expected=[[2, 2, 1], [2], [2, 1], [2], [1]] actual=[[2, 2, 1], [2], [2, 1], [2], [1]]
+  merges (left, right, result): expected=[([2], [1], [1, 2]), ([2], [1, 2], [1, 2, 2])] actual=[([2], [1], [1, 2]), ([2], [1, 2], [1, 2, 2])]
+[PASS] merge_sort([1, 2, 3], reverse=False)
+  recursive calls: expected=[[1, 2, 3], [1], [2, 3], [2], [3]] actual=[[1, 2, 3], [1], [2, 3], [2], [3]]
+  merges (left, right, result): expected=[([2], [3], [2, 3]), ([1], [2, 3], [1, 2, 3])] actual=[([2], [3], [2, 3]), ([1], [2, 3], [1, 2, 3])]
+[PASS] merge_sort([3, 2, 1], reverse=False)
+  recursive calls: expected=[[3, 2, 1], [3], [2, 1], [2], [1]] actual=[[3, 2, 1], [3], [2, 1], [2], [1]]
+  merges (left, right, result): expected=[([2], [1], [1, 2]), ([3], [1, 2], [1, 2, 3])] actual=[([2], [1], [1, 2]), ([3], [1, 2], [1, 2, 3])]
+[PASS] merge_sort([3, 1, 2], reverse=True)
+  recursive calls: expected=[[3, 1, 2], [3], [1, 2], [1], [2]] actual=[[3, 1, 2], [3], [1, 2], [1], [2]]
+  merges (left, right, result): expected=[([1], [2], [2, 1]), ([3], [2, 1], [3, 2, 1])] actual=[([1], [2], [2, 1]), ([3], [2, 1], [3, 2, 1])]
+[PASS] merge_sort([], reverse=False)
+  recursive calls: expected=[[]] actual=[[]]
+  merges (left, right, result): expected=[] actual=[]
+[PASS] merge_sort([42], reverse=False)
+  recursive calls: expected=[[42]] actual=[[42]]
+  merges (left, right, result): expected=[] actual=[]
+
+--- docstring example executed ---
+[PASS] 8 examples run, 0 failed (expected 8 run, 0 failed)
+
+pytest: 9.2.0
+command: -m pytest tests/test_merge_sort_worked_example.py -v --tb=short -p no:cacheprovider
+tests run: 11   exit code: 0
+--- test output ---
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+rootdir: /Users/rohithdyarangula/python-mini-project/python-mini-project
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_merge_sort_worked_example.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line 
+tests/test_merge_sort_worked_example.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line PASSED [  9%]
+tests/test_merge_sort_worked_example.py::TestFixtures::test_expected_outputs 
+tests/test_merge_sort_worked_example.py::TestFixtures::test_expected_outputs PASSED [ 18%]
+tests/test_merge_sort_worked_example.py::TestFixtures::test_input_is_not_modified_and_result_is_a_new_list 
+tests/test_merge_sort_worked_example.py::TestFixtures::test_input_is_not_modified_and_result_is_a_new_list PASSED [ 27%]
+tests/test_merge_sort_worked_example.py::TestFixtures::test_no_external_dependencies_at_call_time PASSED [ 36%]
+tests/test_merge_sort_worked_example.py::TestFixtures::test_wrong_expected_value_would_fail PASSED [ 45%]
+tests/test_merge_sort_worked_example.py::TestIntermediateStates::test_decisive_merge_of_the_worked_example PASSED [ 54%]
+tests/test_merge_sort_worked_example.py::TestIntermediateStates::test_traced_execution_matches_hand_calculation 
+tests/test_merge_sort_worked_example.py::TestIntermediateStates::test_traced_execution_matches_hand_calculation PASSED [ 63%]
+tests/test_merge_sort_worked_example.py::TestExecutableDocumentation::test_a_wrong_displayed_output_would_be_caught PASSED [ 72%]
+tests/test_merge_sort_worked_example.py::TestExecutableDocumentation::test_docstring_examples_run_and_their_output_matches PASSED [ 81%]
+tests/test_merge_sort_worked_example.py::TestExecutableDocumentation::test_docstring_names_real_public_functions_and_the_decisive_step PASSED [ 90%]
+tests/test_merge_sort_worked_example.py::TestImport::test_import_does_not_prompt_print_or_run_main PASSED [100%]
+
+==================== 11 passed, 37 subtests passed in 0.04s ====================
+
+RESULT: PASS
