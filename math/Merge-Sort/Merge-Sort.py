@@ -26,7 +26,43 @@ def merge_sort(arr: list[int], reverse: bool = False) -> list[int]:
         reverse: If True, sorts in descending order. Otherwise, ascending.
 
     Returns:
-        A new sorted list.
+        A new sorted list. The input list is not modified.
+
+    Worked example, ``merge_sort([3, 1, 2])`` (the examples below run inside this
+    module, where ``merge_sort`` and ``merge`` are defined):
+
+    1. Split. ``[3, 1, 2]`` becomes ``[3]`` and ``[1, 2]``; ``[1, 2]`` becomes ``[1]``
+       and ``[2]``. A list of 0 or 1 items is returned as a copy, so splitting stops.
+    2. Merge the right half first:
+
+    >>> merge([1], [2])
+    [1, 2]
+
+    3. The decisive step is the last merge, because it is where order is produced. It
+       only compares the front items of two already sorted lists: 3 is not <= 1, so 1
+       moves to the result; 3 is not <= 2, so 2 moves; the right list is now empty, so
+       the rest of the left list (3) is appended.
+
+    >>> merge([3], [1, 2])
+    [1, 2, 3]
+
+    When two front items are equal, the left one is taken first (``<=``), so equal
+    values keep their original order.
+
+    Expected outputs:
+
+    >>> merge_sort([3, 1, 2])
+    [1, 2, 3]
+    >>> merge_sort([2, 2, 1])
+    [1, 2, 2]
+    >>> merge_sort([1, 2, 3])
+    [1, 2, 3]
+    >>> merge_sort([3, 2, 1])
+    [1, 2, 3]
+    >>> merge_sort([])
+    []
+    >>> merge_sort([3, 1, 2], reverse=True)
+    [3, 2, 1]
     """
     # Base case: a list of 0 or 1 elements is already sorted
     if len(arr) <= 1:
