@@ -1,0 +1,85 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- source lines checked: utilities/Caesar-Cipher/Caesar-Cipher.py ---
+[PASS] line 3: def caesar_cipher(message: str, shift: int, mode: str) -> str:
+[PASS] line 4: if mode.upper() in ["D", "DECRYPT"]:
+[PASS] line 5: shift = -shift
+[PASS] line 7: shift %= 26
+[PASS] line 8: result = ""
+[PASS] line 10: for char in message:
+[PASS] line 11: if char.isascii() and char.isalpha():
+[PASS] line 12: start = ord('A') if char.isupper() else ord('a')
+[PASS] line 13: shifted_pos = (ord(char) - start + shift) % 26
+[PASS] line 15: result += new_char
+[PASS] line 17: result += char
+[PASS] line 19: return result
+
+[PASS] utilities/Caesar-Cipher/Caesar-Cipher.py is identical to main (no source change)
+
+--- fixtures: message / shift / mode / expected / actual ---
+[PASS] caesar_cipher('abc', 3, 'E') expected='def' actual='def'
+[PASS] caesar_cipher('abc', 0, 'E') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', 26, 'E') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', 52, 'E') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', -26, 'E') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', 27, 'E') expected='bcd' actual='bcd'
+[PASS] caesar_cipher('abc', -1, 'E') expected='zab' actual='zab'
+[PASS] caesar_cipher('abc', 3, 'D') expected='xyz' actual='xyz'
+[PASS] caesar_cipher('def', 3, 'D') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', 0, 'D') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', 26, 'D') expected='abc' actual='abc'
+[PASS] caesar_cipher('xyz', 3, 'E') expected='abc' actual='abc'
+[PASS] caesar_cipher('AbC', 3, 'E') expected='DeF' actual='DeF'
+[PASS] caesar_cipher('XYZ', 3, 'E') expected='ABC' actual='ABC'
+[PASS] caesar_cipher('Hello, World!', 5, 'E') expected='Mjqqt, Btwqi!' actual='Mjqqt, Btwqi!'
+[PASS] caesar_cipher('Mjqqt, Btwqi!', 5, 'D') expected='Hello, World!' actual='Hello, World!'
+[PASS] caesar_cipher('a1b2', 1, 'E') expected='b1c2' actual='b1c2'
+[PASS] caesar_cipher('é', 3, 'E') expected='é' actual='é'
+[PASS] caesar_cipher('abc', 3, 'd') expected='xyz' actual='xyz'
+[PASS] caesar_cipher('def', 3, 'Decrypt') expected='abc' actual='abc'
+[PASS] caesar_cipher('abc', 3, 'ENCRYPT') expected='def' actual='def'
+[PASS] caesar_cipher('', 3, 'E') expected='' actual=''
+[PASS] caesar_cipher('', 3, 'D') expected='' actual=''
+[PASS] caesar_cipher('', 0, 'E') expected='' actual=''
+[PASS] caesar_cipher('   ', 3, 'E') expected='   ' actual='   '
+[PASS] caesar_cipher('!?', 3, 'E') expected='!?' actual='!?'
+
+--- does the input reach the branch? (lines executed, from sys.settrace) ---
+[PASS] caesar_cipher('', 3, 'E') -> ''; executed lines [4, 7, 8, 10, 19]; must run [4, 7, 8, 10, 19]; must not run [5, 11, 12, 13, 15, 17]
+[PASS] caesar_cipher('', 3, 'D') -> ''; executed lines [4, 5, 7, 8, 10, 19]; must run [4, 5, 7, 8, 10, 19]; must not run [11, 12, 13, 15, 17]
+[PASS] caesar_cipher('a', 3, 'E') -> 'd'; executed lines [4, 7, 8, 10, 11, 12, 13, 14, 15, 19]; must run [11, 12, 13, 15, 19]; must not run [17]
+[PASS] caesar_cipher('!', 3, 'E') -> '!'; executed lines [4, 7, 8, 10, 11, 17, 19]; must run [11, 17, 19]; must not run [12, 13, 15]
+
+[PASS] after the empty case, caesar_cipher('abc', 3, 'E') still returns 'def' and no module state changed
+
+pytest: 9.2.0
+command: -m pytest tests/test_caesar_cipher_branches.py -v --tb=short -p no:cacheprovider
+tests run: 12   exit code: 0
+--- test output ---
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+rootdir: /Users/rohithdyarangula/python-mini-project/python-mini-project
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_caesar_cipher_branches.py::TestSourcePreconditions::test_each_branch_is_on_the_named_source_line 
+tests/test_caesar_cipher_branches.py::TestSourcePreconditions::test_each_branch_is_on_the_named_source_line PASSED [  8%]
+tests/test_caesar_cipher_branches.py::TestFixtures::test_abc_shifted_by_3 PASSED [ 16%]
+tests/test_caesar_cipher_branches.py::TestFixtures::test_encrypt_then_decrypt_returns_the_original_for_any_shift 
+tests/test_caesar_cipher_branches.py::TestFixtures::test_encrypt_then_decrypt_returns_the_original_for_any_shift PASSED [ 25%]
+tests/test_caesar_cipher_branches.py::TestFixtures::test_expected_outputs 
+tests/test_caesar_cipher_branches.py::TestFixtures::test_expected_outputs PASSED [ 33%]
+tests/test_caesar_cipher_branches.py::TestFixtures::test_wrong_expected_value_would_fail PASSED [ 41%]
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_a_letter_reaches_the_letter_branch_and_not_the_else PASSED [ 50%]
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_empty_decrypt_also_reaches_line_5_but_not_the_loop_body PASSED [ 58%]
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_empty_message_reaches_the_return_without_the_letter_branch PASSED [ 66%]
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_empty_message_returns_empty_string 
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_empty_message_returns_empty_string PASSED [ 75%]
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_punctuation_reaches_the_else_branch_and_not_the_letter_branch PASSED [ 83%]
+tests/test_caesar_cipher_branches.py::TestAbsentResultBranch::test_valid_call_still_succeeds_after_the_empty_case_and_state_is_unchanged PASSED [ 91%]
+tests/test_caesar_cipher_branches.py::TestImport::test_import_does_not_prompt_print_or_run_main PASSED [100%]
+
+=================== 12 passed, 104 subtests passed in 0.04s ====================
+
+RESULT: PASS
