@@ -968,5 +968,14 @@
       "square"
     ],
     "path": "utilities/Matrix-Determinant/main.py"
+  },
+    {
+    "name": "Contact Book CSV",
+    "emoji": "📒",
+    "category": "utilities",
+    "difficulty": "intermediate",
+    "description": "Read and write contacts with stable IDs using csv.DictReader and csv.DictWriter, rejecting duplicate IDs.",
+    "keywords": ["contacts", "csv", "dictreader", "dictwriter", "stable id"],
+    "path": "utilities/Contact-Book-CSV/main.py"
   }
 ]
