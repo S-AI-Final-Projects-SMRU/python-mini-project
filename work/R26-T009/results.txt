@@ -1,0 +1,77 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- input / expected / actual ---
+[PASS] round trip of the name 'Ada, Jr.'
+        expected=[{'id': 'id1', 'name': 'Ada, Jr.', 'phone': '111', 'email': 'ada@example.com'}, {'id': 'id2', 'name': 'Bob', 'phone': '222', 'email': 'bob@example.com'}]
+        actual  =[{'id': 'id1', 'name': 'Ada, Jr.', 'phone': '111', 'email': 'ada@example.com'}, {'id': 'id2', 'name': 'Bob', 'phone': '222', 'email': 'bob@example.com'}]
+[PASS] raw CSV line for id1
+        expected='id1,"Ada, Jr.",111,ada@example.com'
+        actual  ='id1,"Ada, Jr.",111,ada@example.com'
+[PASS] reading a file with a duplicate id
+        expected="duplicate contact id: 'id1'"
+        actual  ="duplicate contact id: 'id1'"
+[PASS] update id1 phone=999 changes only that row
+        expected=[{'id': 'id1', 'name': 'Ada, Jr.', 'phone': '999', 'email': 'ada@example.com'}, {'id': 'id2', 'name': 'Bob', 'phone': '222', 'email': 'bob@example.com'}, {'id': 'id3', 'name': 'Cy', 'phone': '', 'email': ''}]
+        actual  =[{'id': 'id1', 'name': 'Ada, Jr.', 'phone': '999', 'email': 'ada@example.com'}, {'id': 'id2', 'name': 'Bob', 'phone': '222', 'email': 'bob@example.com'}, {'id': 'id3', 'name': 'Cy', 'phone': '', 'email': ''}]
+[PASS] the input list is unchanged after the update
+        expected=[{'id': 'id1', 'name': 'Ada, Jr.', 'phone': '111', 'email': 'ada@example.com'}, {'id': 'id2', 'name': 'Bob', 'phone': '222', 'email': 'bob@example.com'}, {'id': 'id3', 'name': 'Cy', 'phone': '', 'email': ''}]
+        actual  =[{'id': 'id1', 'name': 'Ada, Jr.', 'phone': '111', 'email': 'ada@example.com'}, {'id': 'id2', 'name': 'Bob', 'phone': '222', 'email': 'bob@example.com'}, {'id': 'id3', 'name': 'Cy', 'phone': '', 'email': ''}]
+[PASS] update of unknown id99
+        expected=None
+        actual  =None
+[PASS] find of unknown id99
+        expected=None
+        actual  =None
+
+--- bounded work: rows visited (counted, not timed) ---
+operation                          | n=10    | n=100   | n=1000  | expected
+[PASS] find_contact, first id (id1)   | 1       | 1       | 1       | [1, 1, 1]
+[PASS] find_contact, unknown id       | 10      | 100     | 1000    | [10, 100, 1000]
+[PASS] update_contact, existing id    | 10      | 100     | 1000    | [10, 100, 1000]
+[PASS] update_contact, unknown id     | 10      | 100     | 1000    | [10, 100, 1000]
+[PASS] check_unique_ids               | 10      | 100     | 1000    | [10, 100, 1000]
+[PASS] add_contact, generated id      | 20      | 200     | 2000    | [20, 200, 2000]
+[PASS] write_contacts                 | 20      | 200     | 2000    | [20, 200, 2000]
+A pairwise duplicate check at n=1000 would need 1000*999/2 = 499500 comparisons; check_unique_ids needs 1000.
+
+--- command ---
+python3 -m unittest discover -s utilities/Contact-Book-CSV -p "test_*.py" -v
+tests run: 29   exit code: 0
+--- unittest output ---
+test_duplicate_check_is_far_below_a_pairwise_comparison (test_main.TestBoundedWork.test_duplicate_check_is_far_below_a_pairwise_comparison) ... ok
+test_finding_the_first_contact_does_not_depend_on_the_size (test_main.TestBoundedWork.test_finding_the_first_contact_does_not_depend_on_the_size) ... ok
+test_linear_operations_grow_exactly_with_the_size (test_main.TestBoundedWork.test_linear_operations_grow_exactly_with_the_size) ... ok
+test_row_visits_match_the_hand_calculated_counts (test_main.TestBoundedWork.test_row_visits_match_the_hand_calculated_counts) ... ok
+test_add_list_update_show_sequence (test_main.TestCli.test_add_list_update_show_sequence) ... ok
+test_duplicate_ids_in_the_file_exit_with_an_error (test_main.TestCli.test_duplicate_ids_in_the_file_exit_with_an_error) ... ok
+test_list_of_a_missing_file_is_empty_and_writes_nothing (test_main.TestCli.test_list_of_a_missing_file_is_empty_and_writes_nothing) ... ok
+test_unknown_id_exits_with_a_not_found_message (test_main.TestCli.test_unknown_id_exits_with_a_not_found_message) ... ok
+test_update_without_changes_is_rejected (test_main.TestCli.test_update_without_changes_is_rejected) ... ok
+test_find_returns_a_copy (test_main.TestContract.test_find_returns_a_copy) ... ok
+test_incorrect_result_would_fail (test_main.TestContract.test_incorrect_result_would_fail) ... ok
+test_name_with_comma_round_trips (test_main.TestContract.test_name_with_comma_round_trips) ... ok
+test_unknown_id_is_an_explicit_not_found_result (test_main.TestContract.test_unknown_id_is_an_explicit_not_found_result) ... ok
+test_updating_id1_changes_only_that_row (test_main.TestContract.test_updating_id1_changes_only_that_row) ... ok
+test_empty_contact_list_round_trips (test_main.TestCsvFormat.test_empty_contact_list_round_trips) ... ok
+test_header_is_written_first_in_a_fixed_order (test_main.TestCsvFormat.test_header_is_written_first_in_a_fixed_order) ... ok
+test_quotes_and_newlines_in_a_name_round_trip (test_main.TestCsvFormat.test_quotes_and_newlines_in_a_name_round_trip) ... ok
+test_wrong_header_is_rejected (test_main.TestCsvFormat.test_wrong_header_is_rejected) ... ok
+test_adding_an_existing_id_is_rejected (test_main.TestDuplicateIds.test_adding_an_existing_id_is_rejected) ... ok
+test_duplicate_id_error_is_a_value_error (test_main.TestDuplicateIds.test_duplicate_id_error_is_a_value_error) ... ok
+test_reading_duplicate_ids_is_rejected (test_main.TestDuplicateIds.test_reading_duplicate_ids_is_rejected) ... ok
+test_writing_duplicate_ids_is_rejected_and_leaves_the_file_untouched (test_main.TestDuplicateIds.test_writing_duplicate_ids_is_rejected_and_leaves_the_file_untouched) ... ok
+test_writing_duplicates_does_not_create_a_file (test_main.TestDuplicateIds.test_writing_duplicates_does_not_create_a_file) ... ok
+test_import_does_not_prompt_write_files_or_run_the_cli (test_main.TestImport.test_import_does_not_prompt_write_files_or_run_the_cli) ... ok
+test_add_contact_appends_with_a_new_id_and_keeps_the_input (test_main.TestStableIds.test_add_contact_appends_with_a_new_id_and_keeps_the_input) ... ok
+test_add_contact_with_a_new_explicit_id (test_main.TestStableIds.test_add_contact_with_a_new_explicit_id) ... ok
+test_generated_ids (test_main.TestStableIds.test_generated_ids) ... ok
+test_ids_survive_a_write_and_read (test_main.TestStableIds.test_ids_survive_a_write_and_read) ... ok
+test_update_cannot_change_the_id_or_unknown_fields (test_main.TestStableIds.test_update_cannot_change_the_id_or_unknown_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.034s
+
+OK
+
+RESULT: PASS
