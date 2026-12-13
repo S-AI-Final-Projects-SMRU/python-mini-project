@@ -1,0 +1,88 @@
+python3 --version: 3.14.7 (CPython)
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+--- source lines checked: math/Fourier-Series-Visualizer/Fourier-Series-Visualizer.py ---
+[PASS] line 15: def main():
+[PASS] line 29: choice = input("🎯 Enter choice (1-4): ").strip()
+[PASS] line 31: if choice == "4":
+[PASS] line 35: if choice not in ["1", "2", "3"]:
+[PASS] line 43: harmonics_in = input("📝 Enter number of harmonics (N) (1-50): ").strip()
+[PASS] line 46: if n_harmonics < 1:
+[PASS] line 49: if n_harmonics > 50:
+[PASS] line 53: except ValueError:
+[PASS] line 57: time.sleep(0.6)
+[PASS] line 76: circles = []
+[PASS] line 77: radii_lines = []
+[PASS] line 84: time_val = 0
+[PASS] line 85: wave_data = []
+[PASS] line 110: x += radius * math.cos(n * time_val)
+[PASS] line 111: y += radius * math.sin(n * time_val)
+[PASS] line 121: wave_data.insert(0, y)
+[PASS] line 122: if len(wave_data) > 300:
+[PASS] line 123: wave_data.pop()
+[PASS] line 131: time_val += 0.03
+[PASS] line 134: return [wave_line, connect_line, drawing_point] + circles + radii_lines
+[PASS] line 136: ani = FuncAnimation(fig, update, frames=400, interval=20, blit=True)  # noqa: F841 - matplotlib needs a live reference or the animation is garbage-collected
+[PASS] line 137: plt.show()
+
+pytest: 9.2.0
+command: -m pytest tests/test_fourier_series_visualizer_main.py -v --tb=short -p no:cacheprovider
+[PASS] original source: tests run=18 exit code=0 failing=[]
+
+--- mutants (applied to a temporary copy only) ---
+[PASS] accumulation: += becomes =
+  line 111 original: y += radius * math.sin(n * time_val)
+  line 111 mutant  : y = radius * math.sin(n * time_val)
+  lines changed in the copy: 1 (diff: ['-                y += radius * math.sin(n * time_val)', '+                y = radius * math.sin(n * time_val)'])
+  smallest input that tells them apart: square wave, N=2 (N=1 cannot tell them apart), second frame
+  target test: test_square_n2_second_frame_y_is_the_sum_of_both_harmonics -> FAILS on the mutant, passes on the original
+  tests failing on the mutant (6 of 12): ['test_circles_are_centred_on_the_previous_tip_with_the_harmonic_radius', 'test_frame_values_match_independent_calculation', 'test_radius_lines_chain_from_one_tip_to_the_next', 'test_sawtooth_n2_second_frame', 'test_square_n2_second_frame_y_is_the_sum_of_both_harmonics', 'test_triangle_n2_second_frame']
+[PASS] buffer boundary: > 300 becomes >= 300
+  line 122 original: if len(wave_data) > 300:
+  line 122 mutant  : if len(wave_data) >= 300:
+  lines changed in the copy: 1 (diff: ['-            if len(wave_data) > 300:', '+            if len(wave_data) >= 300:'])
+  smallest input that tells them apart: square wave, N=1, 300 calls of update()
+  target test: test_wave_keeps_exactly_300_points -> FAILS on the mutant, passes on the original
+  tests failing on the mutant (3 of 15): ['test_the_301st_point_drops_the_oldest', 'test_the_buffer_does_not_grow_past_300', 'test_wave_keeps_exactly_300_points']
+[PASS] input boundary: < 1 becomes <= 1
+  line 46 original: if n_harmonics < 1:
+  line 46 mutant  : if n_harmonics <= 1:
+  lines changed in the copy: 1 (diff: ['-                if n_harmonics < 1:', '+                if n_harmonics <= 1:'])
+  smallest input that tells them apart: square wave, N=1 (the smallest valid input)
+  target test: test_n_equals_1_is_accepted -> FAILS on the mutant, passes on the original
+  tests failing on the mutant (7 of 11): ['test_figure_and_animation_setup', 'test_first_two_frames', 'test_n_equals_1_is_accepted', 'test_the_301st_point_drops_the_oldest', 'test_the_buffer_does_not_grow_past_300', 'test_wave_keeps_exactly_300_points', 'test_wrong_expected_value_would_fail']
+
+[PASS] math/Fourier-Series-Visualizer/Fourier-Series-Visualizer.py is identical to main (no source change, no mutation left in)
+[PASS] no mutant line appears in the real source: []
+
+--- output of the test run on the original source ---
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+rootdir: /Users/rohithdyarangula/python-mini-project/python-mini-project
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/test_fourier_series_visualizer_main.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line 
+tests/test_fourier_series_visualizer_main.py::TestSourcePreconditions::test_each_precondition_is_on_the_named_source_line PASSED [  5%]
+tests/test_fourier_series_visualizer_main.py::TestSmallestValidInput::test_figure_and_animation_setup PASSED [ 11%]
+tests/test_fourier_series_visualizer_main.py::TestSmallestValidInput::test_first_two_frames PASSED [ 16%]
+tests/test_fourier_series_visualizer_main.py::TestSmallestValidInput::test_n_equals_1_is_accepted PASSED [ 22%]
+tests/test_fourier_series_visualizer_main.py::TestOrdinaryInput::test_circles_are_centred_on_the_previous_tip_with_the_harmonic_radius PASSED [ 27%]
+tests/test_fourier_series_visualizer_main.py::TestOrdinaryInput::test_frame_values_match_independent_calculation PASSED [ 33%]
+tests/test_fourier_series_visualizer_main.py::TestOrdinaryInput::test_output_prompts_and_sleep PASSED [ 38%]
+tests/test_fourier_series_visualizer_main.py::TestOrdinaryInput::test_radius_lines_chain_from_one_tip_to_the_next PASSED [ 44%]
+tests/test_fourier_series_visualizer_main.py::TestOrdinaryInput::test_returned_artists_are_ordered_wave_connector_point_circles_then_radius_lines 
+tests/test_fourier_series_visualizer_main.py::TestOrdinaryInput::test_returned_artists_are_ordered_wave_connector_point_circles_then_radius_lines PASSED [ 50%]
+tests/test_fourier_series_visualizer_main.py::TestMinimalDistinguishingInput::test_square_n2_second_frame_y_is_the_sum_of_both_harmonics PASSED [ 55%]
+tests/test_fourier_series_visualizer_main.py::TestOtherWaveforms::test_sawtooth_n2_second_frame PASSED [ 61%]
+tests/test_fourier_series_visualizer_main.py::TestOtherWaveforms::test_triangle_n2_second_frame PASSED [ 66%]
+tests/test_fourier_series_visualizer_main.py::TestWaveBuffer::test_the_301st_point_drops_the_oldest PASSED [ 72%]
+tests/test_fourier_series_visualizer_main.py::TestWaveBuffer::test_the_buffer_does_not_grow_past_300 PASSED [ 77%]
+tests/test_fourier_series_visualizer_main.py::TestWaveBuffer::test_wave_keeps_exactly_300_points PASSED [ 83%]
+tests/test_fourier_series_visualizer_main.py::TestControlledState::test_exiting_straight_away_creates_no_figure PASSED [ 88%]
+tests/test_fourier_series_visualizer_main.py::TestControlledState::test_fresh_equivalent_inputs_give_identical_results PASSED [ 94%]
+tests/test_fourier_series_visualizer_main.py::TestControlledState::test_wrong_expected_value_would_fail PASSED [100%]
+
+==================== 18 passed, 31 subtests passed in 0.08s ====================
+
+RESULT: PASS
